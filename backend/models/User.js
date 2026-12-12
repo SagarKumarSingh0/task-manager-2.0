@@ -8,7 +8,9 @@ const UserSchema = new mongoose.Schema(
     avatar: { type: String, default: '' },
     teamIds: [{ type: String }],
     online: { type: Boolean, default: false },
-    lastSeen: { type: Date, default: Date.now }
+    lastSeen: { type: Date, default: Date.now },
+    resetOtp: String,
+    resetOtpExpires: Date,
   },
   { timestamps: true }
 );

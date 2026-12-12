@@ -1,234 +1,1184 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-  <meta name="theme-color" content="#6366f1" />
-  <title>TaskFlow Pro</title>
+  <meta name="theme-color" content="#6366F1" />
+  <title>TaskFlow PRO — Collaborate · Organize · Achieve</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 
-  <!-- TOAST -->
+  <!-- TOAST CONTAINER -->
   <div id="toastContainer" class="toast-container"></div>
 
-  <!-- AUTH -->
+  <!-- ==================== SPLIT-SCREEN AUTH ==================== -->
   <div id="authScreen" class="auth-screen">
-    <div class="auth-card">
-      <div class="auth-logo">🚀</div>
-      <h1>TaskFlow <span class="pro">PRO</span></h1>
-      <p class="sub">Collaborate · Organize · Achieve</p>
-      <div class="tabs">
-        <button id="tabLogin" class="active">Login</button>
-        <button id="tabRegister">Register</button>
+    <div class="auth-split">
+      <!-- Left Branding Section -->
+      <div class="auth-left">
+        <div class="auth-left-inner">
+          <div class="brand-lockup light">
+            <div class="brand-icon">
+              <i data-lucide="layers"></i>
+            </div>
+            <div>
+              <span class="brand-title">TaskFlow <span class="brand-badge">PRO</span></span>
+              <span class="brand-tagline">Collaborate · Organize · Achieve</span>
+            </div>
+          </div>
+
+          <!-- Custom Productivity Illustration -->
+          <div class="auth-illustration" aria-hidden="true">
+            <div class="illus-card illus-main">
+              <div class="illus-header">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <span class="illus-title">Sprint Q4 · Product Launch</span>
+              </div>
+              <div class="illus-rows">
+                <div class="illus-row">
+                  <span class="illus-check done"><i data-lucide="check"></i></span>
+                  <div class="illus-lines"><div class="line w-75"></div><div class="line w-45 sub"></div></div>
+                  <span class="illus-pill green">Done</span>
+                </div>
+                <div class="illus-row">
+                  <span class="illus-check active"></span>
+                  <div class="illus-lines"><div class="line w-85"></div><div class="line w-55 sub"></div></div>
+                  <span class="illus-pill indigo">In Progress</span>
+                </div>
+                <div class="illus-row">
+                  <span class="illus-check"></span>
+                  <div class="illus-lines"><div class="line w-65"></div><div class="line w-40 sub"></div></div>
+                  <span class="illus-pill amber">High</span>
+                </div>
+              </div>
+            </div>
+            <div class="illus-float illus-stat">
+              <div class="illus-stat-icon"><i data-lucide="trending-up"></i></div>
+              <div>
+                <div class="illus-stat-val">94.2%</div>
+                <div class="illus-stat-lbl">Sprint Velocity</div>
+              </div>
+            </div>
+            <div class="illus-float illus-ai">
+              <i data-lucide="sparkles"></i>
+              <span>AI Sprint Planner Ready</span>
+            </div>
+          </div>
+
+          <div class="auth-copy">
+            <h1>Manage Work. Achieve More.</h1>
+            <p>Bring your team, tasks and projects together in one powerful workspace.</p>
+          </div>
+
+          <div class="auth-highlights">
+            <div class="highlight-item"><i data-lucide="kanban"></i><span>Real-time Kanban &amp; Sprints</span></div>
+            <div class="highlight-item"><i data-lucide="messages-square"></i><span>Instant Team Chat</span></div>
+            <div class="highlight-item"><i data-lucide="bot"></i><span>Built-in AI Productivity Copilot</span></div>
+          </div>
+        </div>
       </div>
-      <form id="authForm">
-        <input id="nameField" type="text" placeholder="Full Name" style="display:none" autocomplete="name" />
-        <input id="emailField" type="email" placeholder="Email" required autocomplete="email" />
-        <input id="passField" type="password" placeholder="Password" required autocomplete="current-password" />
-        <div id="passStrength" class="pass-strength"></div>
-        <button type="submit" class="btn-primary">
-          <span id="authBtnText">Login</span> →
-        </button>
-      </form>
-      <p id="authError" class="error"></p>
+
+      <!-- Right Form Section -->
+      <div class="auth-right">
+        <div class="auth-right-top">
+          <button type="button" id="authThemeToggle" class="icon-btn" title="Toggle Theme">
+            <i data-lucide="moon"></i>
+          </button>
+        </div>
+
+        <div class="auth-form-wrap">
+          <div class="mobile-auth-brand">
+            <div class="brand-icon sm"><i data-lucide="layers"></i></div>
+            <span>TaskFlow <strong>PRO</strong></span>
+          </div>
+
+          <div class="auth-form-header">
+            <h2 id="authHeading">Welcome back</h2>
+            <p id="authSubheading" class="muted">Sign in to your TaskFlow PRO workspace</p>
+          </div>
+
+          <div class="auth-tabs">
+            <button type="button" id="tabLogin" class="active">Login</button>
+            <button type="button" id="tabRegister">Register</button>
+          </div>
+
+          <form id="authForm" novalidate>
+            <div id="nameGroup" class="form-group" style="display:none">
+              <label for="nameField">Full Name</label>
+              <div class="input-with-icon">
+                <i data-lucide="user"></i>
+                <input id="nameField" type="text" placeholder="Alex Morgan" autocomplete="name" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="emailField">Email Address</label>
+              <div class="input-with-icon">
+                <i data-lucide="mail"></i>
+                <input id="emailField" type="email" placeholder="alex@company.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="passField">Password</label>
+              <div class="input-with-icon">
+                <i data-lucide="lock"></i>
+                <input id="passField" type="password" placeholder="••••••••" required autocomplete="current-password" />
+                <button type="button" class="pass-toggle" data-target="passField" aria-label="Toggle password visibility">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+              <div id="passStrengthWrap" style="display:none">
+                <div id="passStrength" class="pass-strength"></div>
+                <span id="passStrengthText" class="strength-label"></span>
+              </div>
+            </div>
+
+            <div id="confirmPassGroup" class="form-group" style="display:none">
+              <label for="confirmPassField">Confirm Password</label>
+              <div class="input-with-icon">
+                <i data-lucide="shield-check"></i>
+                <input id="confirmPassField" type="password" placeholder="••••••••" autocomplete="new-password" />
+                <button type="button" class="pass-toggle" data-target="confirmPassField" aria-label="Toggle confirm password visibility">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="loginExtras" class="auth-extras">
+              <label class="checkbox-label">
+                <input type="checkbox" id="rememberMe" checked />
+                <span>Remember me</span>
+              </label>
+              <button type="button" id="forgotPassBtn" class="link-btn">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block" id="authSubmitBtn">
+              <span id="authBtnText">Login</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+
+          <p id="authError" class="error"></p>
+
+          <div class="auth-switch-footer">
+            <span id="authSwitchPrompt">Don't have an account?</span>
+            <button type="button" id="authSwitchLink" class="link-btn strong">Create an account</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- MAIN APP -->
+  <!-- ==================== MAIN SAAS APPLICATION ==================== -->
   <div id="appScreen" class="app" style="display:none">
-    <aside class="sidebar">
-      <div class="logo-row">
-        <h2>🚀 TaskFlow <span class="pro">PRO</span></h2>
-        <button id="themeToggle" class="icon-btn" title="Toggle theme">🌙</button>
-      </div>
-      <div class="user-badge" id="userBadge"></div>
-      
-      <!-- 👇 TEAM SELECTOR ADDED HERE 👇 -->
-      <div id="teamSelector" class="team-selector" style="display:none; padding: 10px; background: var(--bg); border-radius: 10px; margin-bottom: 10px;">
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom: 5px;">Current Team</p>
-        <strong id="currentTeamName" style="font-size:14px; display:block; margin-bottom:4px;">Alpha Team</strong>
-        <p style="font-size:10px; color:var(--text-muted); margin-bottom:8px;">ID: <span id="teamIdDisplay"></span></p>
-        <button class="btn-secondary" style="width:100%; padding:5px; font-size:12px;" onclick="openTeamModal()">Switch / Join Team</button>
-      </div>
-      <!-- 👆 TEAM SELECTOR END 👆 -->
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-      <nav>
-        <button class="nav-btn active" data-tab="board"><span>📋</span> Board</button>
-        <button class="nav-btn" data-tab="analytics"><span>📊</span> Analytics</button>
-        <button class="nav-btn" data-tab="team"><span>👥</span> Team</button>
-        <button class="nav-btn" data-tab="chat"><span>💬</span> Chat</button>
-        <button class="nav-btn" data-tab="ai"><span>🤖</span> AI Assistant</button>
-        <button class="nav-btn" data-tab="contact"><span>✉️</span> Contact</button>
-      </nav>
-      <div class="kbd-hints">
-        <div class="hint"><kbd>N</kbd> New task</div>
-        <div class="hint"><kbd>/</kbd> Search</div>
-        <div class="hint"><kbd>Esc</kbd> Close</div>
+    <!-- Left Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <div class="brand-icon sm"><i data-lucide="layers"></i></div>
+          <div class="brand-text">
+            <span class="brand-title">TaskFlow <span class="brand-badge">PRO</span></span>
+            <span class="brand-tagline">Collaborate · Organize</span>
+          </div>
+        </div>
+        <button id="sidebarCollapseBtn" class="icon-btn desktop-only" title="Collapse sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+        <button id="sidebarCloseMobileBtn" class="icon-btn mobile-only" title="Close menu">
+          <i data-lucide="x"></i>
+        </button>
       </div>
-      <button id="logoutBtn" class="btn-logout">Logout</button>
+
+      <!-- Sidebar Team Card -->
+      <div id="teamSelector" class="sidebar-team-card" style="display:none">
+        <div class="team-card-top">
+          <span class="team-dot"></span>
+          <span class="team-lbl">WORKSPACE</span>
+          <button type="button" class="team-switch-mini" onclick="openTeamModal()" title="Switch or Join Team">
+            <i data-lucide="repeat"></i>
+          </button>
+        </div>
+        <strong id="currentTeamName" class="team-name-txt">Alpha Team</strong>
+        <div class="team-id-row">
+          <span>ID: <code id="teamIdDisplay">—</code></span>
+          <button type="button" id="copyTeamIdBtn" class="copy-mini" title="Copy Team ID">
+            <i data-lucide="copy"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <div class="nav-section-label">WORKSPACE</div>
+        <button class="nav-btn active" data-tab="dashboard" data-title="Dashboard">
+          <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+        </button>
+        <button class="nav-btn" data-tab="mytasks" data-title="My Tasks">
+          <i data-lucide="check-square"></i><span>My Tasks</span>
+          <span class="nav-pill" id="navMyTasksCount">0</span>
+        </button>
+        <button class="nav-btn" data-tab="board" data-title="Kanban Board">
+          <i data-lucide="kanban"></i><span>Board</span>
+        </button>
+        <button class="nav-btn" data-tab="analytics" data-title="Analytics">
+          <i data-lucide="bar-chart-3"></i><span>Analytics</span>
+        </button>
+
+        <div class="nav-section-label">COLLABORATION</div>
+        <button class="nav-btn" data-tab="team" data-title="Team Members">
+          <i data-lucide="users"></i><span>Team Members</span>
+        </button>
+        <button class="nav-btn" data-tab="chat" data-title="Team Chat">
+          <i data-lucide="message-square"></i><span>Team Chat</span>
+          <span class="nav-pill accent" id="navUnreadChat" style="display:none">0</span>
+        </button>
+        <button class="nav-btn" data-tab="ai" data-title="AI Assistant">
+          <i data-lucide="sparkles"></i><span>AI Assistant</span>
+        </button>
+
+        <div class="nav-section-label">GENERAL</div>
+        <button class="nav-btn" data-tab="contact" data-title="Contact Support">
+          <i data-lucide="life-buoy"></i><span>Contact Support</span>
+        </button>
+        <button class="nav-btn" data-tab="settings" data-title="Settings">
+          <i data-lucide="settings"></i><span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- Keyboard Shortcuts Hint -->
+      <div class="kbd-hints">
+        <div class="hint"><span>New Task</span><kbd>N</kbd></div>
+        <div class="hint"><span>Global Search</span><kbd>/</kbd></div>
+      </div>
+
+      <!-- Sidebar Footer: User Profile & Logout -->
+      <div class="sidebar-footer">
+        <div class="user-profile-box" id="userBadge" onclick="switchTab('settings')" title="Account Settings"></div>
+        <button id="logoutBtn" class="btn-logout" title="Logout">
+          <i data-lucide="log-out"></i><span>Logout</span>
+        </button>
+      </div>
     </aside>
 
-    <main class="content">
-      <!-- BOARD -->
-      <section id="tab-board" class="tab-panel active">
-        <div class="panel-header">
+    <!-- Right Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
           <div>
-            <h3>Task Board</h3>
-            <p class="muted" id="boardMeta">Loading...</p>
-          </div>
-          <div class="header-actions">
-            <input id="searchInput" class="search-input" placeholder="🔍 Search tasks..." />
-            <button id="addTaskBtn" class="btn-primary">+ New Task <kbd>N</kbd></button>
+            <h1 id="topbarPageTitle" class="topbar-title">Dashboard</h1>
+            <p id="topbarBreadcrumb" class="topbar-sub">Workspace Overview</p>
           </div>
         </div>
-        <div class="progress-bar-wrap">
-          <div class="progress-bar" id="progressBar"></div>
-        </div>
-        <div class="board">
-          <div class="column" data-status="todo">
-            <h4>📌 To Do <span class="count" id="count-todo">0</span></h4>
-            <div class="cards" id="col-todo" data-status="todo"></div>
-          </div>
-          <div class="column" data-status="progress">
-            <h4>⚡ In Progress <span class="count" id="count-progress">0</span></h4>
-            <div class="cards" id="col-progress" data-status="progress"></div>
-          </div>
-          <div class="column" data-status="done">
-            <h4>✅ Done <span class="count" id="count-done">0</span></h4>
-            <div class="cards" id="col-done" data-status="done"></div>
-          </div>
-        </div>
-      </section>
 
-      <!-- ANALYTICS -->
-      <section id="tab-analytics" class="tab-panel">
-        <div class="panel-header"><h3>📊 Analytics</h3></div>
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total Tasks</div></div>
-          <div class="stat-card"><div class="stat-value" id="statDone">0</div><div class="stat-label">Completed</div></div>
-          <div class="stat-card"><div class="stat-value" id="statProgress">0</div><div class="stat-label">In Progress</div></div>
-          <div class="stat-card"><div class="stat-value" id="statOverdue">0</div><div class="stat-label">Overdue</div></div>
-        </div>
-        <div class="chart-card">
-          <h4>Task Distribution</h4>
-          <canvas id="chartPie" width="300" height="300"></canvas>
-        </div>
-        <div class="chart-card">
-          <h4>Priority Breakdown</h4>
-          <canvas id="chartBar" width="600" height="200"></canvas>
-        </div>
-      </section>
-
-      <!-- TEAM -->
-      <section id="tab-team" class="tab-panel">
-        <div class="panel-header"><h3>👥 Team Members</h3></div>
-        <div id="teamGrid" class="team-grid"></div>
-      </section>
-
-      <!-- CHAT -->
-      <section id="tab-chat" class="tab-panel">
-        <div class="panel-header"><h3>💬 Team Chat</h3></div>
-        <div class="chat-box">
-          <div id="chatMessages" class="chat-messages"></div>
-          <div class="chat-input-row">
-            <input id="chatInput" placeholder="Type a message..." />
-            <button id="sendChatBtn" class="btn-primary">Send</button>
+        <div class="topbar-center">
+          <div class="global-search-box">
+            <i data-lucide="search"></i>
+            <input id="globalSearchInput" type="text" placeholder="Search tasks, tags, members..." />
+            <kbd>/</kbd>
           </div>
         </div>
-      </section>
 
-      <!-- AI -->
-      <section id="tab-ai" class="tab-panel">
-        <div class="panel-header"><h3>🤖 AI Assistant <span class="badge-free">FREE</span></h3></div>
-        <div class="chat-box">
-          <div id="aiMessages" class="chat-messages">
-            <div class="msg bot">Hi! 👋 Ask me about **prioritize**, **sprint**, **productivity**, **focus**, **organize**, or **team**.</div>
+        <div class="topbar-right">
+          <!-- Team Selector Pill -->
+          <button type="button" class="topbar-team-btn" onclick="openTeamModal()" title="Switch or Manage Team">
+            <i data-lucide="briefcase"></i>
+            <span id="topbarTeamName">Alpha Team</span>
+            <i data-lucide="chevrons-up-down"></i>
+          </button>
+
+          <!-- Quick New Task -->
+          <button type="button" id="topbarNewTaskBtn" class="btn-primary btn-sm">
+            <i data-lucide="plus"></i><span class="hide-xs">New Task</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button type="button" id="themeToggle" class="icon-btn" title="Toggle Dark / Light Mode">
+            <i data-lucide="moon"></i>
+          </button>
+
+          <!-- Notifications Dropdown -->
+          <div class="dropdown-wrap">
+            <button type="button" id="notifToggleBtn" class="icon-btn relative" title="Notifications">
+              <i data-lucide="bell"></i>
+              <span id="notifBadge" class="notif-badge" style="display:none">0</span>
+            </button>
+            <div id="notifDropdown" class="dropdown-panel notif-panel">
+              <div class="dropdown-header">
+                <strong>Notifications</strong>
+                <div class="dropdown-header-actions">
+                  <button type="button" id="markAllReadBtn" class="link-btn sm">Mark all read</button>
+                  <button type="button" id="clearNotifBtn" class="link-btn sm danger">Clear</button>
+                </div>
+              </div>
+              <div id="notifList" class="notif-list"></div>
+            </div>
           </div>
-          <div class="quick-prompts">
-            <button onclick="quickPrompt('How do I prioritize tasks?')">Prioritize</button>
-            <button onclick="quickPrompt('Plan a sprint')">Sprint</button>
-            <button onclick="quickPrompt('Productivity tips')">Productivity</button>
-            <button onclick="quickPrompt('Focus techniques')">Focus</button>
-          </div>
-          <div class="chat-input-row">
-            <input id="aiInput" placeholder="Ask AI anything..." />
-            <button id="sendAiBtn" class="btn-primary">Send</button>
+
+          <!-- User Profile Dropdown -->
+          <div class="dropdown-wrap">
+            <button type="button" id="profileMenuBtn" class="profile-trigger" title="Account Menu">
+              <img id="topbarAvatar" src="" alt="User" />
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div id="profileDropdown" class="dropdown-panel profile-panel">
+              <div class="profile-panel-head">
+                <strong id="dropdownUserName">User</strong>
+                <span id="dropdownUserEmail" class="muted">user@example.com</span>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" onclick="switchTab('settings'); closeAllDropdowns();">
+                <i data-lucide="user-cog"></i><span>Profile &amp; Settings</span>
+              </button>
+              <button type="button" class="dropdown-item" onclick="openTeamModal(); closeAllDropdowns();">
+                <i data-lucide="users"></i><span>Switch / Join Team</span>
+              </button>
+              <button type="button" class="dropdown-item" onclick="switchTab('contact'); closeAllDropdowns();">
+                <i data-lucide="help-circle"></i><span>Help &amp; Support</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button type="button" id="dropdownLogoutBtn" class="dropdown-item danger">
+                <i data-lucide="log-out"></i><span>Logout</span>
+              </button>
+            </div>
           </div>
         </div>
-      </section>
+      </header>
 
-      <!-- CONTACT -->
-      <section id="tab-contact" class="tab-panel">
-        <div class="panel-header"><h3>✉️ Contact Support</h3></div>
-        <form id="contactForm" class="contact-form">
-          <input id="cName" placeholder="Your Name" required />
-          <input id="cEmail" type="email" placeholder="Your Email" required />
-          <input id="cSubject" placeholder="Subject" required />
-          <textarea id="cMessage" placeholder="Your message..." rows="5" required></textarea>
-          <button type="submit" class="btn-primary">Send Message</button>
-          <p id="contactStatus" class="status"></p>
-        </form>
-      </section>
-    </main>
+      <!-- Main Content Panels -->
+      <main class="content">
 
-    <!-- MOBILE BOTTOM NAV -->
-    <nav class="bottom-nav">
-      <button class="bn-btn active" data-tab="board">📋<span>Board</span></button>
-      <button class="bn-btn" data-tab="analytics">📊<span>Stats</span></button>
-      <button class="bn-btn" data-tab="chat">💬<span>Chat</span></button>
-      <button class="bn-btn" data-tab="ai">🤖<span>AI</span></button>
+        <!-- ==================== 1. DASHBOARD OVERVIEW ==================== -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <div class="welcome-banner">
+            <div>
+              <h2 id="welcomeGreeting">Good Morning, Welcome Back!</h2>
+              <p class="muted">Here's what's happening with your projects today.</p>
+            </div>
+            <div class="welcome-actions">
+              <button type="button" class="btn-secondary" onclick="switchTab('board')">
+                <i data-lucide="kanban"></i><span>Open Board</span>
+              </button>
+              <button type="button" class="btn-primary" onclick="openCreateTaskModal()">
+                <i data-lucide="plus"></i><span>Create Task</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 KPI Stat Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card indigo">
+              <div class="kpi-top">
+                <span class="kpi-icon"><i data-lucide="layers"></i></span>
+                <span class="kpi-badge neutral" id="kpiTotalBadge">Active Workspace</span>
+              </div>
+              <div class="kpi-value" id="dashTotal">0</div>
+              <div class="kpi-label">Total Tasks</div>
+              <div class="kpi-desc">All tasks across current team</div>
+            </div>
+
+            <div class="kpi-card emerald">
+              <div class="kpi-top">
+                <span class="kpi-icon"><i data-lucide="check-circle-2"></i></span>
+                <span class="kpi-badge success" id="kpiDonePct">0% rate</span>
+              </div>
+              <div class="kpi-value" id="dashDone">0</div>
+              <div class="kpi-label">Completed Tasks</div>
+              <div class="kpi-desc">Finished &amp; verified deliverables</div>
+            </div>
+
+            <div class="kpi-card amber">
+              <div class="kpi-top">
+                <span class="kpi-icon"><i data-lucide="clock"></i></span>
+                <span class="kpi-badge warning" id="kpiProgressPct">0% active</span>
+              </div>
+              <div class="kpi-value" id="dashProgress">0</div>
+              <div class="kpi-label">In Progress</div>
+              <div class="kpi-desc">Currently being worked on</div>
+            </div>
+
+            <div class="kpi-card rose">
+              <div class="kpi-top">
+                <span class="kpi-icon"><i data-lucide="alert-circle"></i></span>
+                <span class="kpi-badge danger" id="kpiOverdueBadge">On track</span>
+              </div>
+              <div class="kpi-value" id="dashOverdue">0</div>
+              <div class="kpi-label">Overdue Tasks</div>
+              <div class="kpi-desc">Past due date &amp; incomplete</div>
+            </div>
+          </div>
+
+          <!-- Dashboard 2x2 Grid -->
+          <div class="dashboard-grid">
+            <!-- Recent Tasks -->
+            <div class="card-panel">
+              <div class="card-panel-head">
+                <div>
+                  <h3>Recent Tasks</h3>
+                  <p class="muted">Latest tasks created or updated</p>
+                </div>
+                <button type="button" class="link-btn" onclick="switchTab('mytasks')">View all →</button>
+              </div>
+              <div id="dashRecentTasks" class="list-stack"></div>
+            </div>
+
+            <!-- Upcoming Deadlines -->
+            <div class="card-panel">
+              <div class="card-panel-head">
+                <div>
+                  <h3>Upcoming Deadlines</h3>
+                  <p class="muted">Tasks due soon or requiring attention</p>
+                </div>
+                <button type="button" class="link-btn" onclick="switchTab('board')">Board →</button>
+              </div>
+              <div id="dashUpcomingDeadlines" class="list-stack"></div>
+            </div>
+
+            <!-- Task Completion Progress -->
+            <div class="card-panel">
+              <div class="card-panel-head">
+                <div>
+                  <h3>Task Completion Progress</h3>
+                  <p class="muted">Breakdown by workflow stage</p>
+                </div>
+                <span class="badge-pill indigo" id="dashCompletionPct">0%</span>
+              </div>
+              <div id="dashProgressSection" class="progress-breakdown"></div>
+            </div>
+
+            <!-- Recent Team Activity -->
+            <div class="card-panel">
+              <div class="card-panel-head">
+                <div>
+                  <h3>Recent Team Activity</h3>
+                  <p class="muted">Real-time updates &amp; team events</p>
+                </div>
+                <button type="button" class="link-btn" onclick="switchTab('chat')">Team Chat →</button>
+              </div>
+              <div id="dashTeamActivity" class="activity-feed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. MY TASKS LIST VIEW ==================== -->
+        <section id="tab-mytasks" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>My Tasks</h2>
+              <p class="muted" id="myTasksMeta">Manage and track your tasks in a structured list</p>
+            </div>
+            <div class="header-actions">
+              <select id="myTasksStatusFilter" class="select-input">
+                <option value="all">All Statuses</option>
+                <option value="todo">To Do</option>
+                <option value="progress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+              <select id="myTasksPriorityFilter" class="select-input">
+                <option value="all">All Priorities</option>
+                <option value="high">High Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="low">Low Priority</option>
+              </select>
+              <button type="button" class="btn-primary" onclick="openCreateTaskModal()">
+                <i data-lucide="plus"></i><span>New Task</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-panel no-pad">
+            <div class="table-responsive">
+              <table class="tasks-table">
+                <thead>
+                  <tr>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Tags</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="myTasksTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. KANBAN TASK BOARD ==================== -->
+        <section id="tab-board" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Kanban Board</h2>
+              <p class="muted" id="boardMeta">Loading workspace tasks...</p>
+            </div>
+            <div class="board-toolbar">
+              <div class="search-wrap">
+                <i data-lucide="search"></i>
+                <input id="searchInput" class="search-input" placeholder="Search tasks..." />
+              </div>
+
+              <select id="boardPriorityFilter" class="select-input" title="Filter by Priority">
+                <option value="all">Filter: All Priorities</option>
+                <option value="high">🔴 High Priority</option>
+                <option value="medium">🟡 Medium Priority</option>
+                <option value="low">🟢 Low Priority</option>
+              </select>
+
+              <select id="boardSortSelect" class="select-input" title="Sort Tasks">
+                <option value="newest">Sort: Default</option>
+                <option value="priority">Sort: Priority (High → Low)</option>
+                <option value="due">Sort: Due Date</option>
+                <option value="alpha">Sort: Title (A–Z)</option>
+              </select>
+
+              <button type="button" id="boardCompactBtn" class="icon-btn" title="Toggle Compact / Detailed Cards">
+                <i data-lucide="rows-3"></i>
+              </button>
+
+              <button id="addTaskBtn" class="btn-primary">
+                <i data-lucide="plus"></i><span>New Task</span> <kbd>N</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+
+          <div class="board" id="kanbanBoard">
+            <div class="column" data-status="todo">
+              <div class="column-head">
+                <div class="col-title-wrap">
+                  <span class="col-dot slate"></span>
+                  <h4>To Do</h4>
+                  <span class="count" id="count-todo">0</span>
+                </div>
+                <button type="button" class="icon-btn xs" onclick="openCreateTaskModal('todo')" title="Add to To Do">
+                  <i data-lucide="plus"></i>
+                </button>
+              </div>
+              <p class="col-sub">New, pending &amp; upcoming tasks</p>
+              <div class="cards" id="col-todo" data-status="todo"></div>
+            </div>
+
+            <div class="column" data-status="progress">
+              <div class="column-head">
+                <div class="col-title-wrap">
+                  <span class="col-dot amber"></span>
+                  <h4>In Progress</h4>
+                  <span class="count" id="count-progress">0</span>
+                </div>
+                <button type="button" class="icon-btn xs" onclick="openCreateTaskModal('progress')" title="Add to In Progress">
+                  <i data-lucide="plus"></i>
+                </button>
+              </div>
+              <p class="col-sub">Currently active &amp; in-flight work</p>
+              <div class="cards" id="col-progress" data-status="progress"></div>
+            </div>
+
+            <div class="column" data-status="done">
+              <div class="column-head">
+                <div class="col-title-wrap">
+                  <span class="col-dot green"></span>
+                  <h4>Done</h4>
+                  <span class="count" id="count-done">0</span>
+                </div>
+                <button type="button" class="icon-btn xs" onclick="openCreateTaskModal('done')" title="Add to Done">
+                  <i data-lucide="plus"></i>
+                </button>
+              </div>
+              <p class="col-sub">Completed &amp; finished deliverables</p>
+              <div class="cards" id="col-done" data-status="done"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. ANALYTICS DASHBOARD ==================== -->
+        <section id="tab-analytics" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Analytics &amp; Insights</h2>
+              <p class="muted">Live metrics calculated directly from your workspace tasks and team</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card indigo">
+              <div class="kpi-top"><span class="kpi-icon"><i data-lucide="layers"></i></span></div>
+              <div class="kpi-value" id="statTotal">0</div>
+              <div class="kpi-label">Total Tasks</div>
+            </div>
+            <div class="kpi-card emerald">
+              <div class="kpi-top"><span class="kpi-icon"><i data-lucide="check-circle-2"></i></span></div>
+              <div class="kpi-value" id="statDone">0</div>
+              <div class="kpi-label">Completed Tasks</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-top"><span class="kpi-icon"><i data-lucide="loader"></i></span></div>
+              <div class="kpi-value" id="statProgress">0</div>
+              <div class="kpi-label">In Progress</div>
+            </div>
+            <div class="kpi-card rose">
+              <div class="kpi-top"><span class="kpi-icon"><i data-lucide="alert-triangle"></i></span></div>
+              <div class="kpi-value" id="statOverdue">0</div>
+              <div class="kpi-label">Overdue</div>
+            </div>
+          </div>
+
+          <div class="charts-grid-2">
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h4>Task Distribution</h4>
+                  <p class="muted">Share of tasks by status</p>
+                </div>
+              </div>
+              <div class="canvas-wrap"><canvas id="chartPie" width="360" height="240"></canvas></div>
+              <div id="legendPie" class="chart-legend"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h4>Priority Breakdown</h4>
+                  <p class="muted">Tasks grouped by urgency level</p>
+                </div>
+              </div>
+              <div class="canvas-wrap"><canvas id="chartPriorityPie" width="360" height="240"></canvas></div>
+              <div id="legendPriority" class="chart-legend"></div>
+            </div>
+          </div>
+
+          <div class="charts-grid-2">
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h4>Task Completion Trend</h4>
+                  <p class="muted">Cumulative task activity across recent dates</p>
+                </div>
+              </div>
+              <div class="canvas-wrap"><canvas id="chartLine" width="520" height="230"></canvas></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-head">
+                <div>
+                  <h4>Weekly Productivity</h4>
+                  <p class="muted">Tasks created &amp; scheduled by day of week</p>
+                </div>
+              </div>
+              <div class="canvas-wrap"><canvas id="chartBar" width="520" height="230"></canvas></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h4>Team Performance &amp; Workload</h4>
+                <p class="muted">Workspace members and task distribution comparison</p>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="chartTeamPerf" width="900" height="240"></canvas></div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. TEAM MANAGEMENT ==================== -->
+        <section id="tab-team" class="tab-panel">
+          <div class="team-header-banner">
+            <div class="team-header-info">
+              <div class="team-avatar-lg"><i data-lucide="users"></i></div>
+              <div>
+                <div class="team-title-row">
+                  <h2 id="teamPageName">Alpha Team</h2>
+                  <span class="badge-pill indigo">Active Workspace</span>
+                </div>
+                <p class="muted">Team ID: <code id="teamPageId">—</code> · Share this ID with teammates so they can join</p>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn-secondary" id="copyTeamInviteBtn">
+                <i data-lucide="copy"></i><span>Copy Team ID</span>
+              </button>
+              <button type="button" class="btn-primary" onclick="openTeamModal()">
+                <i data-lucide="arrow-left-right"></i><span>Switch / Manage Team</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="teamGrid" class="team-grid"></div>
+        </section>
+
+        <!-- ==================== 6. REAL-TIME TEAM CHAT ==================== -->
+        <section id="tab-chat" class="tab-panel">
+          <div class="chat-layout">
+            <!-- Left Conversations & Members Sidebar -->
+            <div class="chat-sidebar">
+              <div class="chat-sidebar-head">
+                <h3>Channels &amp; Team</h3>
+                <span class="online-pill"><span class="pulse-dot"></span> Live</span>
+              </div>
+
+              <div class="chat-channel-item active">
+                <div class="channel-icon"><i data-lucide="hash"></i></div>
+                <div class="channel-meta">
+                  <strong id="chatChannelTeamName">team-general</strong>
+                  <span>Workspace team channel</span>
+                </div>
+              </div>
+
+              <div class="chat-members-title">TEAM MEMBERS (<span id="chatMemberCount">0</span>)</div>
+              <div id="chatMemberList" class="chat-member-list"></div>
+            </div>
+
+            <!-- Right Active Chat Window -->
+            <div class="chat-main">
+              <div class="chat-window-header">
+                <div class="chat-header-left">
+                  <div class="channel-icon"><i data-lucide="hash"></i></div>
+                  <div>
+                    <h4 id="chatHeaderTitle">Team Channel</h4>
+                    <p class="muted" id="chatHeaderSub">Real-time Socket.io workspace chat</p>
+                  </div>
+                </div>
+                <div class="chat-header-right">
+                  <span class="badge-pill green"><i data-lucide="wifi"></i> Connected</span>
+                </div>
+              </div>
+
+              <div id="chatMessages" class="chat-messages"></div>
+
+              <div id="emojiPickerBar" class="emoji-bar" style="display:none">
+                <button type="button" onclick="insertEmoji('👍')">👍</button>
+                <button type="button" onclick="insertEmoji('🚀')">🚀</button>
+                <button type="button" onclick="insertEmoji('🎉')">🎉</button>
+                <button type="button" onclick="insertEmoji('✅')">✅</button>
+                <button type="button" onclick="insertEmoji('🔥')">🔥</button>
+                <button type="button" onclick="insertEmoji('💡')">💡</button>
+                <button type="button" onclick="insertEmoji('👏')">👏</button>
+                <button type="button" onclick="insertEmoji('❤️')">❤️</button>
+              </div>
+
+              <div class="chat-input-row">
+                <button type="button" id="emojiToggleBtn" class="icon-btn" title="Insert Emoji">
+                  <i data-lucide="smile"></i>
+                </button>
+                <input id="chatInput" placeholder="Write a message to your team..." />
+                <button id="sendChatBtn" class="btn-primary">
+                  <span>Send</span><i data-lucide="send"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. AI ASSISTANT ==================== -->
+        <section id="tab-ai" class="tab-panel">
+          <div class="ai-container">
+            <div class="ai-hero">
+              <div class="ai-orb"><i data-lucide="sparkles"></i></div>
+              <h2>Your Smart Productivity Assistant</h2>
+              <p class="muted">Plan smarter, prioritize better and achieve more with AI.</p>
+
+              <div class="ai-suggestion-grid">
+                <button type="button" class="ai-suggest-card" onclick="quickPrompt('Help me prioritize my tasks effectively')">
+                  <i data-lucide="list-ordered"></i>
+                  <div>
+                    <strong>Prioritize My Tasks</strong>
+                    <span>Rank tasks by impact &amp; urgency</span>
+                  </div>
+                </button>
+                <button type="button" class="ai-suggest-card" onclick="quickPrompt('Create a sprint plan for my team')">
+                  <i data-lucide="calendar-range"></i>
+                  <div>
+                    <strong>Create a Sprint Plan</strong>
+                    <span>Structure goals &amp; milestones</span>
+                  </div>
+                </button>
+                <button type="button" class="ai-suggest-card" onclick="quickPrompt('How can I improve daily productivity?')">
+                  <i data-lucide="zap"></i>
+                  <div>
+                    <strong>Improve Productivity</strong>
+                    <span>Actionable workflow habits</span>
+                  </div>
+                </button>
+                <button type="button" class="ai-suggest-card" onclick="quickPrompt('Give me focus techniques for deep work')">
+                  <i data-lucide="target"></i>
+                  <div>
+                    <strong>Help Me Focus</strong>
+                    <span>Eliminate distractions &amp; context switching</span>
+                  </div>
+                </button>
+                <button type="button" class="ai-suggest-card" onclick="quickPrompt('How should I organize my work and backlog?')">
+                  <i data-lucide="folder-kanban"></i>
+                  <div>
+                    <strong>Organize My Work</strong>
+                    <span>Clean tags, boards &amp; priorities</span>
+                  </div>
+                </button>
+                <button type="button" class="ai-suggest-card" onclick="quickPrompt('Share best team management tips')">
+                  <i data-lucide="users"></i>
+                  <div>
+                    <strong>Team Management Tips</strong>
+                    <span>Boost collaboration &amp; clarity</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="ai-chat-card">
+              <div id="aiMessages" class="chat-messages ai-messages">
+                <div class="msg-row bot">
+                  <div class="msg-avatar ai"><i data-lucide="bot"></i></div>
+                  <div class="msg-bubble bot">
+                    <div class="msg-meta"><strong>TaskFlow AI Assistant</strong><span>Just now</span></div>
+                    <div>Hi! 👋 Ask me about <b>prioritizing tasks</b>, <b>sprint planning</b>, <b>productivity</b>, <b>focus</b>, <b>organizing work</b>, or <b>team management</b>.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="aiTypingIndicator" class="ai-typing" style="display:none">
+                <div class="msg-avatar ai sm"><i data-lucide="bot"></i></div>
+                <div class="typing-dots"><span></span><span></span><span></span></div>
+                <span class="muted">TaskFlow AI is thinking...</span>
+              </div>
+
+              <div class="ai-quick-bar">
+                <button type="button" onclick="quickPrompt('How do I prioritize tasks?')">Prioritize</button>
+                <button type="button" onclick="quickPrompt('Plan a sprint')">Sprint Plan</button>
+                <button type="button" onclick="quickPrompt('Productivity tips')">Productivity</button>
+                <button type="button" onclick="quickPrompt('Focus techniques')">Focus</button>
+                <button type="button" onclick="quickPrompt('Organize my work')">Organize</button>
+                <button type="button" onclick="quickPrompt('Team management tips')">Team Tips</button>
+              </div>
+
+              <div class="chat-input-row">
+                <input id="aiInput" placeholder="Ask TaskFlow AI anything..." />
+                <button id="sendAiBtn" class="btn-primary">
+                  <span>Ask AI</span><i data-lucide="send"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 8. CONTACT SUPPORT ==================== -->
+        <section id="tab-contact" class="tab-panel">
+          <div class="support-hero">
+            <h2>How Can We Help You?</h2>
+            <p class="muted">Have a question, bug report, or feature idea? Our team responds quickly.</p>
+          </div>
+
+          <div class="support-cards-grid">
+            <div class="support-info-card">
+              <div class="support-icon indigo"><i data-lucide="mail"></i></div>
+              <h4>Email Support</h4>
+              <p class="muted">Direct assistance from our product specialists within 24 hours.</p>
+              <span class="support-meta">support@taskflowpro.app</span>
+            </div>
+            <div class="support-info-card">
+              <div class="support-icon violet"><i data-lucide="book-open"></i></div>
+              <h4>Help Center</h4>
+              <p class="muted">Guides on Kanban workflows, Team IDs, and real-time chat setup.</p>
+              <span class="support-meta">Keyboard Shortcuts: N, /, Esc</span>
+            </div>
+            <div class="support-info-card">
+              <div class="support-icon emerald"><i data-lucide="help-circle"></i></div>
+              <h4>Frequently Asked Questions</h4>
+              <p class="muted">Share your Team ID from the Team tab so teammates can join instantly.</p>
+              <span class="support-meta">Multi-workspace supported</span>
+            </div>
+          </div>
+
+          <div class="card-panel support-form-card">
+            <h3>Send Us a Message</h3>
+            <p class="muted" style="margin-bottom:16px">Fill out the form below and we'll get back to you.</p>
+            <form id="contactForm" class="contact-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cName">Your Name</label>
+                  <input id="cName" placeholder="Alex Morgan" required />
+                </div>
+                <div class="form-group">
+                  <label for="cEmail">Email Address</label>
+                  <input id="cEmail" type="email" placeholder="alex@company.com" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cSubject">Subject</label>
+                <input id="cSubject" placeholder="How can we help?" required />
+              </div>
+              <div class="form-group">
+                <label for="cMessage">Message</label>
+                <textarea id="cMessage" placeholder="Describe your question or feedback in detail..." rows="5" required></textarea>
+              </div>
+              <div class="form-actions-end">
+                <button type="submit" class="btn-primary">
+                  <i data-lucide="send"></i><span>Send Message</span>
+                </button>
+              </div>
+              <p id="contactStatus" class="status"></p>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================== 9. SETTINGS & PROFILE ==================== -->
+        <section id="tab-settings" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Settings &amp; Profile</h2>
+              <p class="muted">Manage your personal details, workspace appearance and preferences</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Personal Info & Profile Picture -->
+            <div class="card-panel">
+              <h3>Personal Information</h3>
+              <p class="muted" style="margin-bottom:16px">Your profile identity visible to team members</p>
+
+              <div class="settings-avatar-row">
+                <img id="settingsAvatarPreview" src="" alt="Profile Avatar" />
+                <div>
+                  <strong id="settingsDisplayName">User Name</strong>
+                  <p class="muted" id="settingsDisplayEmail">user@example.com</p>
+                  <button type="button" id="regenerateAvatarBtn" class="btn-secondary btn-sm" style="margin-top:8px">
+                    <i data-lucide="refresh-cw"></i><span>Refresh Avatar</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top:16px">
+                <label for="settingsNameInput">Display Name</label>
+                <input id="settingsNameInput" type="text" placeholder="Your Name" />
+              </div>
+              <div class="form-group" style="margin-top:12px">
+                <label for="settingsEmailInput">Email Address</label>
+                <input id="settingsEmailInput" type="email" disabled />
+              </div>
+            </div>
+
+            <!-- Appearance & Theme -->
+            <div class="card-panel">
+              <h3>Appearance &amp; Notifications</h3>
+              <p class="muted" style="margin-bottom:16px">Customize how TaskFlow PRO looks and alerts you</p>
+
+              <div class="setting-toggle-row">
+                <div>
+                  <strong>Interface Theme</strong>
+                  <p class="muted">Switch between crisp Light Mode and sleek Dark Mode</p>
+                </div>
+                <div class="theme-pill-switch">
+                  <button type="button" id="setLightBtn" class="theme-opt"><i data-lucide="sun"></i> Light</button>
+                  <button type="button" id="setDarkBtn" class="theme-opt"><i data-lucide="moon"></i> Dark</button>
+                </div>
+              </div>
+
+              <div class="setting-toggle-row">
+                <div>
+                  <strong>Desktop &amp; Sound Alerts</strong>
+                  <p class="muted">Play subtle sound &amp; browser alerts on new tasks or chat</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="prefSoundToggle" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-toggle-row">
+                <div>
+                  <strong>Compact Kanban Cards</strong>
+                  <p class="muted">Show condensed task cards on the board</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="prefCompactToggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="settings-footer-btns">
+                <button type="button" id="cancelSettingsBtn" class="btn-secondary">Cancel</button>
+                <button type="button" id="saveSettingsBtn" class="btn-primary">
+                  <i data-lucide="check"></i><span>Save Changes</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button class="bn-btn active" data-tab="dashboard"><i data-lucide="layout-dashboard"></i><span>Home</span></button>
+      <button class="bn-btn" data-tab="mytasks"><i data-lucide="check-square"></i><span>Tasks</span></button>
+      <button class="bn-btn" data-tab="board"><i data-lucide="kanban"></i><span>Board</span></button>
+      <button class="bn-btn" data-tab="chat"><i data-lucide="message-square"></i><span>Chat</span></button>
+      <button class="bn-btn" data-tab="ai"><i data-lucide="sparkles"></i><span>AI</span></button>
     </nav>
   </div>
 
-  <!-- TASK MODAL -->
+  <!-- ==================== CREATE / EDIT TASK MODAL ==================== -->
   <div id="taskModal" class="modal">
     <div class="modal-content">
-      <div class="modal-header"><h3>New Task</h3><button class="icon-btn" onclick="closeTaskModal()">✕</button></div>
-      <input id="tTitle" placeholder="Task title *" />
-      <textarea id="tDesc" placeholder="Description" rows="3"></textarea>
-      <div class="modal-row">
-        <select id="tPriority">
-          <option value="low">🟢 Low</option>
-          <option value="medium" selected>🟡 Medium</option>
-          <option value="high">🔴 High</option>
-        </select>
-        <select id="tStatus">
-          <option value="todo">To Do</option>
-          <option value="progress">In Progress</option>
-          <option value="done">Done</option>
-        </select>
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon"><i data-lucide="check-square"></i></span>
+          <div>
+            <h3 id="taskModalTitle">Create New Task</h3>
+            <p class="muted">Add details, priority, and due date for your team</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeTaskModal()"><i data-lucide="x"></i></button>
       </div>
-      <div class="modal-row">
-        <input id="tTags" placeholder="Tags (comma separated)" />
-        <input id="tDue" type="date" />
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="tTitle">Task Title *</label>
+          <input id="tTitle" placeholder="e.g. Finalize Q4 product roadmap" />
+        </div>
+
+        <div class="form-group">
+          <label for="tDesc">Description</label>
+          <textarea id="tDesc" placeholder="Add context, acceptance criteria, or notes..." rows="3"></textarea>
+        </div>
+
+        <div class="modal-row">
+          <div class="form-group">
+            <label for="tStatus">Status</label>
+            <select id="tStatus">
+              <option value="todo">To Do</option>
+              <option value="progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tPriority">Priority</label>
+            <select id="tPriority">
+              <option value="low">🟢 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <div class="form-group">
+            <label for="tDue">Due Date</label>
+            <input id="tDue" type="date" />
+          </div>
+          <div class="form-group">
+            <label for="tAssignee">Assigned Member</label>
+            <select id="tAssignee">
+              <option value="">Team Unassigned</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tTags">Tags (comma separated)</label>
+          <input id="tTags" placeholder="design, frontend, urgent" />
+        </div>
       </div>
+
       <div class="modal-actions">
-        <button onclick="closeTaskModal()" class="btn-secondary">Cancel</button>
-        <button id="saveTask" class="btn-primary">Create Task</button>
+        <button type="button" onclick="closeTaskModal()" class="btn-secondary">Cancel</button>
+        <button type="button" id="saveTask" class="btn-primary">
+          <i data-lucide="check"></i><span id="saveTaskBtnText">Create Task</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- TEAM MODAL -->
+  <!-- ==================== TEAM MANAGEMENT MODAL ==================== -->
   <div id="teamModal" class="modal">
     <div class="modal-content">
-      <div class="modal-header"><h3>Manage Team</h3><button class="icon-btn" onclick="closeTeamModal()">✕</button></div>
-      <div style="margin-bottom: 20px;">
-        <h4 style="margin-bottom: 8px;">Create New Team</h4>
-        <input id="newTeamName" placeholder="Team Name (e.g. Design Squad)" />
-        <button class="btn-primary" style="width:100%; margin-top:8px;" onclick="createTeam()">Create & Switch</button>
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-icon"><i data-lucide="users"></i></span>
+          <div>
+            <h3>Manage Workspace Team</h3>
+            <p class="muted">Create a new team or join an existing one via Team ID</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeTeamModal()"><i data-lucide="x"></i></button>
       </div>
-      <hr style="border-color: var(--border); margin: 15px 0;" />
-      <div>
-        <h4 style="margin-bottom: 8px;">Join Existing Team</h4>
-        <input id="joinTeamId" placeholder="Enter Team ID (e.g. FLOW-XYZ123)" />
-        <button class="btn-secondary" style="width:100%; margin-top:8px;" onclick="joinTeam()">Join Team</button>
+
+      <div class="modal-body">
+        <div class="team-modal-section">
+          <h4>Create New Team</h4>
+          <p class="muted" style="margin-bottom:8px">Start a fresh workspace and invite your teammates.</p>
+          <div class="inline-form">
+            <input id="newTeamName" placeholder="Team Name (e.g. Design Squad)" />
+            <button type="button" class="btn-primary" onclick="createTeam()">Create &amp; Switch</button>
+          </div>
+        </div>
+
+        <div class="modal-divider"><span>OR</span></div>
+
+        <div class="team-modal-section">
+          <h4>Join Existing Team</h4>
+          <p class="muted" style="margin-bottom:8px">Paste the Team ID shared by your workspace admin.</p>
+          <div class="inline-form">
+            <input id="joinTeamId" placeholder="Enter Team ID (e.g. FLOW-XYZ123)" />
+            <button type="button" class="btn-secondary" onclick="joinTeam()">Join Team</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+  <!-- RESET PASSWORD MODAL (OTP) -->
+<div id="resetModal" class="modal">
+  <div class="modal-content" style="max-width: 420px;">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <span class="modal-icon"><i data-lucide="shield-check"></i></span>
+        <div>
+          <h3>Reset Password</h3>
+          <p class="muted">Enter the OTP sent to your email</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" onclick="document.getElementById('resetModal').classList.remove('active')"><i data-lucide="x"></i></button>
+    </div>
 
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input id="resetEmail" type="email" disabled style="background: var(--surface-2); cursor: not-allowed;" />
+      </div>
+      <div class="form-group">
+        <label>6-Digit OTP</label>
+        <input id="resetOtp" type="text" maxlength="6" placeholder="e.g. 123456" style="text-align: center; letter-spacing: 5px; font-size: 18px; font-weight: bold;" />
+      </div>
+      <div class="form-group">
+        <label>New Password</label>
+        <div class="input-with-icon">
+          <i data-lucide="lock"></i>
+          <input id="resetNewPass" type="password" placeholder="••••••••" />
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" onclick="document.getElementById('resetModal').classList.remove('active')">Cancel</button>
+      <button type="button" id="submitResetBtn" class="btn-primary">Reset Password</button>
+    </div>
+  </div>
+</div>
   <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
   <script src="app.js"></script>
 </body>
