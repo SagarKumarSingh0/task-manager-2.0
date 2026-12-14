@@ -55,7 +55,12 @@ app.use(errorHandler);
 socketHandler(io);
 
 /* ========== BOOT ========== */
+
 const PORT = process.env.PORT || 5000;
+
+// Pehle Database connect karo, phir Server start karo
 connectDB().then(() => {
-  server.listen(PORT, () => console.log(`🚀 TaskFlow API on port ${PORT}`));
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`🚀 TaskFlow API running on port ${PORT}`);
+  });
 });
