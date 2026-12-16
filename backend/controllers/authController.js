@@ -68,61 +68,41 @@ exports.me = asyncHandler(async (req, res) => {
   if (!user) return res.status(404).json({ error: 'User not found' });
   res.json(user);
 });
-/* ================= FORGOT PASSWORD (SEND OTP) ================= */
+
+/* ================= FORGOT PASSWORD (GENERATE OTP IN LOGS) ================= */
 exports.forgotPassword = asyncHandler(async (req, res) => {
   const { email } = req.body;
   if (!email) return res.status(400).json({ error: 'Email is required' });
 
   const user = await User.findOne({ email: email.toLowerCase() });
   if (!user) {
+    // Security: Don't reveal if email exists
     return res.json({ ok: true, message: 'If that email exists, an OTP has been sent.' });
   }
 
   // Generate 6-digit OTP
   const otp = Math.floor(100000 + Math.random() * 900000).toString();
-  
+
   user.resetOtp = otp;
   user.resetOtpExpires = Date.now() + 600000; // 10 minutes valid
   await user.save();
 
-  // Send Email
-  try {
-    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
-      });
+  // 🔐 Print OTP in server logs (testing ke liye)
+  console.log("═══════════════════════════════");
+  console.log("🔐 PASSWORD RESET OTP:", otp);
+  console.log("👤 Email:", user.email);
+  console.log("═══════════════════════════════");
 
-      await transporter.sendMail({
-        from: `"TaskFlow Support" <${process.env.EMAIL_USER}>`,
-        to: user.email,
-        subject: '🔐 Your Password Reset OTP - TaskFlow PRO',
-        html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px;">
-            <h2 style="color: #6366F1;">Password Reset Code</h2>
-            <p>Hi ${user.name},</p>
-            <p>Your OTP for resetting the password is:</p>
-            <h1 style="font-size: 32px; letter-spacing: 5px; color: #1E293B; background: #F1F5F9; padding: 10px; text-align: center; border-radius: 8px;">${otp}</h1>
-            <p style="font-size: 13px; color: #64748B;">This OTP is valid for 10 minutes. If you didn't request this, ignore this email.</p>
-          </div>
-        `
-      });
-    }
-    // For testing without email: 
-    console.log("🔐 OTP for testing:", otp);
-    res.json({ ok: true, message: 'OTP sent to your email.' });
-  } catch (err) {
-    user.resetOtp = undefined;
-    user.resetOtpExpires = undefined;
-    await user.save();
-    res.status(500).json({ error: 'Email could not be sent. Try again later.' });
-  }
+  return res.json({
+    ok: true,
+    message: 'OTP generated! Check server logs for the code.'
+  });
 });
 
 /* ================= VERIFY OTP & RESET PASSWORD ================= */
 exports.resetPassword = asyncHandler(async (req, res) => {
   const { email, otp, newPassword } = req.body;
-  
+
   if (!email || !otp || !newPassword) {
     return res.status(400).json({ error: 'Email, OTP and new password are required' });
   }
