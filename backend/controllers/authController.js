@@ -1,5 +1,5 @@
+const sendEmail = require('../utils/sendEmail');
 const crypto = require('crypto');
-const nodemailer = require('nodemailer');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
@@ -69,34 +69,45 @@ exports.me = asyncHandler(async (req, res) => {
   res.json(user);
 });
 
-/* ================= FORGOT PASSWORD (GENERATE OTP IN LOGS) ================= */
+/* ================= FORGOT PASSWORD (SEND OTP VIA BREVO) ================= */
 exports.forgotPassword = asyncHandler(async (req, res) => {
   const { email } = req.body;
   if (!email) return res.status(400).json({ error: 'Email is required' });
 
   const user = await User.findOne({ email: email.toLowerCase() });
   if (!user) {
-    // Security: Don't reveal if email exists
     return res.json({ ok: true, message: 'If that email exists, an OTP has been sent.' });
   }
 
-  // Generate 6-digit OTP
   const otp = Math.floor(100000 + Math.random() * 900000).toString();
-
   user.resetOtp = otp;
-  user.resetOtpExpires = Date.now() + 600000; // 10 minutes valid
+  user.resetOtpExpires = Date.now() + 600000;
   await user.save();
 
-  // 🔐 Print OTP in server logs (testing ke liye)
-  console.log("═══════════════════════════════");
-  console.log("🔐 PASSWORD RESET OTP:", otp);
-  console.log("👤 Email:", user.email);
-  console.log("═══════════════════════════════");
+  try {
+    await sendEmail({
+      email: user.email,
+      subject: '🔐 Your Password Reset OTP - TaskFlow PRO',
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px;">
+          <h2 style="color: #6366F1;">Password Reset Code</h2>
+          <p>Hi ${user.name},</p>
+          <p>Your OTP for resetting the password is:</p>
+          <h1 style="font-size: 32px; letter-spacing: 5px; color: #1E293B; background: #F1F5F9; padding: 10px; text-align: center; border-radius: 8px;">${otp}</h1>
+          <p style="font-size: 13px; color: #64748B;">This OTP is valid for 10 minutes.</p>
+        </div>
+      `,
+    });
 
-  return res.json({
-    ok: true,
-    message: 'OTP generated! Check server logs for the code.'
-  });
+    console.log("🔐 OTP sent to:", user.email);
+    res.json({ ok: true, message: 'OTP sent to your email.' });
+  } catch (err) {
+    user.resetOtp = undefined;
+    user.resetOtpExpires = undefined;
+    await user.save();
+    console.error("Email send failed:", err.message);
+    res.status(500).json({ error: 'Email could not be sent. Try again later.' });
+  }
 });
 
 /* ================= VERIFY OTP & RESET PASSWORD ================= */
@@ -120,7 +131,6 @@ exports.resetPassword = asyncHandler(async (req, res) => {
     return res.status(400).json({ error: 'Invalid or expired OTP' });
   }
 
-  // Update password & clear OTP
   user.password = await bcrypt.hash(newPassword, 10);
   user.resetOtp = undefined;
   user.resetOtpExpires = undefined;
