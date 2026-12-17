@@ -1444,25 +1444,76 @@ document.getElementById('cancelSettingsBtn').onclick = () => {
 
 /* ============ KEYBOARD SHORTCUTS ============ */
 document.addEventListener('keydown', (e) => {
+  // Agar input/textarea/select me type ho raha hai, toh shortcuts skip karo
   if (e.target.matches('input, textarea, select')) {
     if (e.key === 'Escape') e.target.blur();
     return;
   }
+
+  // Modal khula hai? Toh sirf Esc kaam kare
+  const anyModalOpen = document.querySelector('.modal.active');
+  if (anyModalOpen) {
+    if (e.key === 'Escape') {
+      closeTaskModal();
+      closeTeamModal();
+      closeAllDropdowns();
+      document.getElementById('resetModal')?.classList.remove('active');
+    }
+    return;
+  }
+
+  // N → New Task
   if (e.key === 'n' || e.key === 'N') {
     e.preventDefault();
     openCreateTaskModal('todo');
+    return;
   }
+
+  // / → Global Search
   if (e.key === '/') {
     e.preventDefault();
     const g = document.getElementById('globalSearchInput');
     const b = document.getElementById('searchInput');
     if (g && g.offsetParent !== null) g.focus();
     else if (b) b.focus();
+    return;
   }
+
+  // Tab switching with numbers 1-5
+  const tabShortcuts = {
+    '1': 'dashboard',
+    '2': 'mytasks',
+    '3': 'board',
+    '4': 'chat',
+    '5': 'ai'
+  };
+  if (tabShortcuts[e.key]) {
+    e.preventDefault();
+    switchTab(tabShortcuts[e.key]);
+    return;
+  }
+
+  // Ctrl/Cmd + K → Quick theme toggle
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    return;
+  }
+
+  // ? → Show shortcuts help (optional)
+  if (e.key === '?') {
+    e.preventDefault();
+    toast('Shortcuts: N = New Task | / = Search | 1-5 = Tabs | Esc = Close | Ctrl+K = Theme', 'info');
+    return;
+  }
+
+  // Esc → Close all modals/dropdowns
   if (e.key === 'Escape') {
     closeTaskModal();
     closeTeamModal();
     closeAllDropdowns();
+    document.getElementById('resetModal')?.classList.remove('active');
   }
 });
 
