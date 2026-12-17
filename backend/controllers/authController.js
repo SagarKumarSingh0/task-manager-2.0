@@ -9,7 +9,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'supersecretkey';
 const JWT_EXPIRES = process.env.JWT_EXPIRES || '7d';
 
 const signToken = (user) =>
-  jwt.sign({ id: user._id, name: user.name }, JWT_SECRET, { expiresIn: JWT_EXPIRES });
+  jwt.sign({ id: user._id, name: user.name, role: user.role || 'member' }, JWT_SECRET, { expiresIn: JWT_EXPIRES });
 
 /* ================= REGISTER ================= */
 exports.register = asyncHandler(async (req, res) => {
@@ -28,14 +28,15 @@ exports.register = asyncHandler(async (req, res) => {
   }
 
   const hashed = await bcrypt.hash(password, 10);
-  const user = await User.create({ name, email, password: hashed });
+  const role = (process.env.ADMIN_EMAILS || '').split(',').includes(email.toLowerCase()) ? 'admin' : 'member';
+  const user = await User.create({ name, email, password: hashed, role });
 
   const token = signToken(user);
   res.status(201).json({
     token,
-    user: { id: user._id, name: user.name, email: user.email, avatar: user.avatarUrl }
+    user: { id: user._id, name: user.name, email: user.email, avatar: user.avatarUrl, role: user.role }
   });
-});
+});   // 👈 YEH closing bracket missing tha
 
 /* ================= LOGIN ================= */
 exports.login = asyncHandler(async (req, res) => {
@@ -58,7 +59,7 @@ exports.login = asyncHandler(async (req, res) => {
   const token = signToken(user);
   res.json({
     token,
-    user: { id: user._id, name: user.name, email: user.email, avatar: user.avatarUrl }
+    user: { id: user._id, name: user.name, email: user.email, avatar: user.avatarUrl, role: user.role || 'member' }
   });
 });
 

@@ -16,8 +16,7 @@ const authMiddleware = (req, res, next) => {
     }
 
     const decoded = jwt.verify(token, JWT_SECRET);
-    req.user = { id: decoded.id, name: decoded.name };
-    next();
+    req.user = { id: decoded.id, name: decoded.name, role: decoded.role || 'member' };
   } catch (err) {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }

@@ -11,6 +11,7 @@ const UserSchema = new mongoose.Schema(
     lastSeen: { type: Date, default: Date.now },
     resetOtp: String,
     resetOtpExpires: Date,
+    role: { type: String, enum: ['admin', 'member'], default: 'member' },   // 👈 YAHAN ADD KARO (schema ke andar)
   },
   { timestamps: true }
 );

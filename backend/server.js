@@ -46,6 +46,7 @@ app.use('/api/chat', require('./routes/chat'));
 app.use('/api/ai', require('./routes/ai'));
 app.use('/api/contact', require('./routes/contact'));
 app.use('/api/team', require('./routes/team'));
+app.use('/api/admin', require('./routes/admin'));
 
 /* ========== 404 + ERROR ========== */
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));

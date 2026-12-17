@@ -213,6 +213,7 @@ window.switchTab = function(tab) {
   if (tab === 'analytics') setTimeout(drawCharts, 40);
   if (tab === 'dashboard') renderDashboard();
   if (tab === 'mytasks') renderMyTasks();
+  if (tab === 'admin') loadAdminPanel();
   refreshIcons();
 };
 
@@ -1568,7 +1569,86 @@ document.getElementById('submitResetBtn').onclick = async () => {
     btn.disabled = false;
   }
 };
+/* ============ ADMIN PANEL ============ */
+async function loadAdminPanel() {
+  if (!token) return;
+  try {
+    const [statsRes, contactsRes, usersRes] = await Promise.all([
+      fetch(`${API}/admin/stats`, { headers: { Authorization: `Bearer ${token}` } }),
+      fetch(`${API}/admin/contacts`, { headers: { Authorization: `Bearer ${token}` } }),
+      fetch(`${API}/admin/users`, { headers: { Authorization: `Bearer ${token}` } })
+    ]);
 
+    if (statsRes.status === 403) {
+      toast('Admin access only', 'error');
+      return;
+    }
+
+    if (statsRes.ok) {
+      const stats = await statsRes.json();
+      document.getElementById('adminTotalUsers').textContent = stats.users || 0;
+      document.getElementById('adminTotalTasks').textContent = stats.tasks || 0;
+      document.getElementById('adminTotalContacts').textContent = stats.contacts || 0;
+      document.getElementById('adminTotalTeams').textContent = stats.teams || 0;
+    }
+
+    if (contactsRes.ok) {
+      const contacts = await contactsRes.json();
+      const body = document.getElementById('adminContactsBody');
+      body.innerHTML = contacts.length ? contacts.map(c => `
+        <tr>
+          <td><strong>${escapeHtml(c.name)}</strong></td>
+          <td>${escapeHtml(c.email)}</td>
+          <td>${escapeHtml(c.subject)}</td>
+          <td style="max-width:300px">${escapeHtml(c.message)}</td>
+          <td class="muted">${new Date(c.createdAt).toLocaleDateString()}</td>
+        </tr>`).join('') : `<tr><td colspan="5"><div class="empty-state"><p>No contact messages yet</p></div></td></tr>`;
+    }
+
+    if (usersRes.ok) {
+      const users = await usersRes.json();
+      const body = document.getElementById('adminUsersBody');
+      body.innerHTML = users.length ? users.map(u => `
+        <tr>
+          <td><strong>${escapeHtml(u.name)}</strong></td>
+          <td>${escapeHtml(u.email)}</td>
+          <td>${(u.teamIds || []).length}</td>
+          <td class="muted">${new Date(u.createdAt).toLocaleDateString()}</td>
+        </tr>`).join('') : `<tr><td colspan="4"><div class="empty-state"><p>No users yet</p></div></td></tr>`;
+    }
+  } catch (err) {
+    console.error('Admin panel load failed:', err);
+  }
+}
+/* ============ CSV EXPORT ============ */
+window.exportTasksToCSV = () => {
+  if (!tasks.length) return toast('No tasks to export', 'error');
+
+  const headers = ['Title', 'Description', 'Status', 'Priority', 'Due Date', 'Tags', 'Assigned To', 'Created At'];
+  const rows = tasks.map(t => {
+    const assigned = teamMembers.find(m => m._id === t.assignedTo || m.name === t.assignedTo);
+    return [
+      `"${(t.title || '').replace(/"/g, '""')}"`,
+      `"${(t.description || '').replace(/"/g, '""')}"`,
+      t.status,
+      t.priority,
+      t.dueDate ? new Date(t.dueDate).toLocaleDateString() : '',
+      `"${(t.tags || []).join(', ')}"`,
+      assigned ? `"${assigned.name}"` : '',
+      new Date(t.createdAt || Date.now()).toLocaleDateString()
+    ];
+  });
+
+  const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `TaskFlow_Tasks_${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Tasks exported successfully!', 'success');
+};
 /* ============ SERVICE WORKER ============ */
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});

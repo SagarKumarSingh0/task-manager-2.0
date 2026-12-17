@@ -1,4 +1,4 @@
-const User = require('../models/User'); // 👈 Yeh line add karo
+const User = require('../models/User');
 const Task = require('../models/Task');
 const { asyncHandler } = require('../middleware/errorHandler');
 
@@ -7,14 +7,13 @@ exports.getTasks = asyncHandler(async (req, res) => {
   const { status, priority, search, teamId } = req.query;
   const filter = {};
 
-  // 👇 YEH NAYA SECURITY CHECK HAI 👇
+  // 👇 SECURITY CHECK: User is team ka member hai ya nahi
   if (!teamId) return res.status(400).json({ error: 'Team ID required' });
   const user = await User.findById(req.user.id);
   if (!user.teamIds.includes(teamId)) {
     return res.status(403).json({ error: 'Access denied: You are not a member of this team' });
   }
-  filter.teamId = teamId; // 👈 Sirf is team ke tasks laao
-  // 👆 SECURITY CHECK END 👆
+  filter.teamId = teamId;
 
   if (status) filter.status = status;
   if (priority) filter.priority = priority;
@@ -90,8 +89,15 @@ exports.updateTask = asyncHandler(async (req, res) => {
 
 /* ================= DELETE ================= */
 exports.deleteTask = asyncHandler(async (req, res) => {
-  const task = await Task.findByIdAndDelete(req.params.id);
+  const task = await Task.findById(req.params.id);
   if (!task) return res.status(404).json({ error: 'Task not found' });
+
+  // 👇 RBAC CHECK: Sirf admin ya task creator delete kar sakta hai
+  if (req.user.role !== 'admin' && task.createdBy.toString() !== req.user.id) {
+    return res.status(403).json({ error: 'Only admin or task creator can delete' });
+  }
+
+  await task.deleteOne();
 
   const io = req.app.get('io');
   if (io) io.emit('task:deleted', req.params.id);
